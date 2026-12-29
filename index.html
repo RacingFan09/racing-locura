@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Racing Locura | La pasión académica</title>
+<style>
+:root{--navy:#071b36;--blue:#65bdf2;--pale:#eaf7ff;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f8fc;color:#10243b}
+header{background:linear-gradient(120deg,#071b36,#07518a);color:white;padding:22px 7%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:clamp(22px,4vw,32px)}
+.brand span{color:#8bd5ff}
+nav a{color:white;text-decoration:none;margin:0 9px;font-weight:700;font-size:14px}
+.hero{min-height:390px;padding:70px 8%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(3,18,38,.94),rgba(3,18,38,.56)),linear-gradient(135deg,#0b5790,#9ddcff);color:white}
+.hero-content{max-width:720px}
+.kicker{color:#9bdcff;text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:13px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:15px 0}
+.hero p{font-size:18px;line-height:1.6;max-width:580px}
+.button{display:inline-block;background:#8bd5ff;color:#06203e;text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:800;margin-top:12px}
+main{max-width:1100px;margin:auto;padding:42px 22px}
+h2{color:#08284a;font-size:28px;margin:0 0 10px}
+.intro{color:#52677b;line-height:1.6;margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border:1px solid #dceaf4;border-radius:14px;padding:22px;box-shadow:0 5px 18px #09294b0c}
+.card .icon{font-size:30px}
+.card h3{margin:12px 0 8px;color:#0a3965}
+.card p{color:#53687c;line-height:1.55;margin:0}
+.banner{margin-top:34px;background:#08284a;color:white;padding:28px;border-radius:14px;text-align:center}
+.banner p{color:#d5efff;line-height:1.6}
+footer{background:#06172d;color:#c8dced;text-align:center;padding:24px;font-size:13px}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:20px}
+.news-card{background:white;border:1px solid #dceaf4;border-radius:14px;padding:22px;box-shadow:0 5px 18px #09294b0c;display:flex;flex-direction:column}
+.news-date{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#2678b5;font-weight:800}
+.news-card h3{color:#0a3965;line-height:1.3;margin:10px 0}
+.news-card p{color:#53687c;line-height:1.55;flex:1}
+.news-card a{color:#07518a;font-weight:800;text-decoration:none;margin-top:12px}
+.news-note{font-size:12px;color:#687b8d;margin-top:16px}
+
+
+.crest{width:88px;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:repeating-linear-gradient(to bottom,#fff 0 12px,#75c7f2 12px 24px);
+border:5px solid #fff;outline:3px solid #6ec5f3;border-radius:12px 12px 30px 30px;
+color:#06284b;font-weight:900;box-shadow:0 8px 22px #00162b66;position:relative;overflow:hidden}
+.crest small{background:#fff;padding:2px 5px;border-radius:3px;font-size:10px;letter-spacing:1px}
+.crest strong{font-size:22px;text-shadow:0 1px #fff}
+.crest-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.fan-zone{background:#e5f4ff;border:1px solid #c5e5f8;border-radius:14px;padding:24px;margin-top:34px}
+.fan-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fan-actions a{display:inline-block;background:#08284a;color:#fff;padding:11px 15px;border-radius:8px;text-decoration:none;font-weight:700}
+
+
+.match-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.match-card{background:#fff;border:1px solid #dceaf4;border-radius:14px;padding:20px}
+.match-tag{font-size:11px;font-weight:900;letter-spacing:1px;color:#247ab5;text-transform:uppercase}
+.match-date{font-size:14px;color:#60768a;margin:8px 0}
+.match-teams{font-size:19px;font-weight:900;color:#092b4e;line-height:1.35}
+.match-place{font-size:13px;color:#60768a;margin-top:8px}
+.result-placeholder{background:#edf7ff;border:1px dashed #8bbfe0;border-radius:12px;padding:18px;margin-top:18px;color:#34536d;line-height:1.55}
+
+
+.match-card{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.match-card:hover,.match-card:focus{transform:translateY(-2px);box-shadow:0 8px 22px #09294b18;outline:2px solid #8bd5ff;outline-offset:2px}
+.match-hint{font-size:12px;color:#2678b5;font-weight:800;margin-top:14px}
+.match-details{margin-top:16px;padding:14px;background:#edf7ff;border-radius:10px;color:#294761;line-height:1.5;cursor:default}
+.match-details p{font-size:13px;margin:8px 0}
+.match-details ul{font-size:13px;padding-left:20px;margin:8px 0 0}
+
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{width:100%}.hero{padding:55px 7%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RACING <span>LOCURA</span></div>
+  <nav><a href="#inicio">INICIO</a><a href="#academia">LA ACADEMIA</a><a href="#noticias">NOTICIAS</a><a href="#partidos">PARTIDOS</a><a href="#hinchas">HINCHAS</a><a href="#pasión">PASIÓN</a></nav>
+</header>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="kicker">Una pasión que nos une</div>
+    <h1>RACING<br><span style="color:#8bd5ff">LOCURA</span></h1>
+    <p>Celeste y blanco en el corazón. Un espacio hecho por hinchas para compartir la pasión por la Academia.</p>
+    <a class="button" href="#academia">ENTRAR A LA ACADEMIA</a>
+  </div>
+</section>
+<main id="academia">
+  <h2>Todo por Racing</h2>
+  <p class="intro">La historia, la gente y los colores que hacen único a Racing Club.</p>
+  <div class="cards">
+    <article class="card"><div class="icon">🏟️</div><h3>El Cilindro</h3><p>Nuestra casa, escenario de emociones y recuerdos inolvidables.</p></article>
+    <article class="card"><div class="icon">🏆</div><h3>Historia y gloria</h3><p>Una historia llena de grandes equipos, títulos y momentos para recordar.</p></article>
+    <article class="card"><div class="icon">🎽</div><h3>Los colores</h3><p>Celeste y blanco: una identidad que llevamos con orgullo.</p></article>
+  </div>
+
+  <section id="noticias" style="margin-top:42px">
+    <h2>Noticias y novedades</h2>
+    <p class="intro">Lo último de la Academia. Las noticias pueden cambiar: entrá a las fuentes para leer la información completa.</p>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="news-date">28 de diciembre de 2026</div>
+        <h3>Enzo Díaz, cerca de convertirse en el primer refuerzo</h3>
+        <p>Racing acordó la llegada del lateral izquierdo desde São Paulo. Según Noticias Argentinas, resta completar la revisión médica y la firma del contrato.</p>
+        <a href="https://noticiasargentinas.com/deportes/racing-cerro-su-primera-incorporacion-del-mercado-de-pases_a6b32cb60d32a7efb3f4a1ba8" target="_blank" rel="noopener">Leer la noticia ↗</a>
+      </article>
+      <article class="news-card">
+        <div class="news-date">23–28 de diciembre de 2026</div>
+        <h3>Comenzó una nueva etapa con Guillermo Barros Schelotto</h3>
+        <p>El entrenador se sumó al proyecto de Racing y el plantel comenzó la preparación para la temporada 2027.</p>
+        <a href="https://noticiasargentinas.com/racing_t65552a2de38b1d41233b1b33" target="_blank" rel="noopener">Ver novedades de Racing ↗</a>
+      </article>
+      <article class="news-card">
+        <div class="news-date">16 de diciembre de 2026</div>
+        <h3>La Reserva se quedó con el Trofeo de Campeones</h3>
+        <p>Racing venció a Talleres en la definición por penales y sumó otro título para sus divisiones formativas.</p>
+        <a href="https://www.vistazo.com/deportes/2026-12-16-alberto-campo-consagro-campeon-trofeo-campeones-reserva-racing-KE11371759" target="_blank" rel="noopener">Leer la noticia ↗</a>
+      </article>
+    </div>
+    <p class="news-note">Racing Locura es una página de hinchas, independiente y no oficial. Noticias enlazadas a sus medios originales.</p>
+  </section>
+
+
+  <section class="fan-zone" id="hinchas">
+    <h2>Rincón del hincha</h2>
+    <p class="intro">Este espacio es para la gente de Racing: compartimos recuerdos, alentamos en cada partido y mantenemos viva la pasión por la Academia.</p>
+    <div class="cards">
+      <article class="card"><div class="icon">🎶</div><h3>Desde la tribuna</h3><p>Canciones, banderas y el aliento que acompaña a Racing a todos lados.</p></article>
+      <article class="card"><div class="icon">📸</div><h3>Recuerdos académicos</h3><p>Un lugar para sumar fotos de la cancha y momentos especiales de la hinchada.</p></article>
+      <article class="card"><div class="icon">💬</div><h3>La voz del hincha</h3><p>¿Cuál es tu recuerdo favorito alentando a Racing? Compartilo con otros académicos.</p></article>
+    </div>
+    <div class="fan-actions">
+      <a href="https://www.racingclub.com.ar/" target="_blank" rel="noopener">Sitio oficial de Racing ↗</a>
+    </div>
+  </section>
+
+
+  <section id="partidos" style="margin-top:42px">
+    <h2>Próximos partidos</h2>
+    <p class="intro">Fixture del Torneo Apertura 2027 publicado por la Liga Profesional de Fútbol.</p>
+    <div class="match-list">
+      <article class="match-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this)}">
+        <div class="match-tag">Apertura · Fecha 1</div>
+        <div class="match-date">24 de enero de 2027</div>
+        <div class="match-teams">Racing vs. Godoy Cruz</div>
+        <div class="match-place">Racing será local · Horario a confirmar</div>
+        <div class="match-details" hidden><strong>Estadísticas del partido</strong><p>El partido todavía no se jugó. Las estadísticas estarán disponibles después del encuentro.</p><ul><li>Resultado: pendiente</li><li>Goles: pendiente</li><li>Posesión: pendiente</li><li>Remates: pendiente</li><li>Tarjetas: pendiente</li></ul></div>
+        <div class="match-hint">Tocá para ver estadísticas ▾</div>
+      </article>
+      <article class="match-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this)}">
+        <div class="match-tag">Apertura · Fecha 2</div>
+        <div class="match-date">31 de enero de 2027</div>
+        <div class="match-teams">Gimnasia vs. Racing</div>
+        <div class="match-place">Racing será visitante · Horario a confirmar</div>
+        <div class="match-details" hidden><strong>Estadísticas del partido</strong><p>El partido todavía no se jugó. Las estadísticas estarán disponibles después del encuentro.</p><ul><li>Resultado: pendiente</li><li>Goles: pendiente</li><li>Posesión: pendiente</li><li>Remates: pendiente</li><li>Tarjetas: pendiente</li></ul></div>
+        <div class="match-hint">Tocá para ver estadísticas ▾</div>
+      </article>
+      <article class="match-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMatch(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatch(this)}">
+        <div class="match-tag">Apertura · Fecha 3</div>
+        <div class="match-date">7 de febrero de 2027</div>
+        <div class="match-teams">Racing vs. Belgrano</div>
+        <div class="match-place">Racing será local · Horario a confirmar</div>
+        <div class="match-details" hidden><strong>Estadísticas del partido</strong><p>El partido todavía no se jugó. Las estadísticas estarán disponibles después del encuentro.</p><ul><li>Resultado: pendiente</li><li>Goles: pendiente</li><li>Posesión: pendiente</li><li>Remates: pendiente</li><li>Tarjetas: pendiente</li></ul></div>
+        <div class="match-hint">Tocá para ver estadísticas ▾</div>
+      </article>
+    </div>
+    <h2 style="margin-top:30px">Últimos resultados</h2>
+    <div class="result-placeholder">
+      La temporada 2026 ya terminó. Para no publicar marcadores incorrectos, esta sección queda preparada para cargar los resultados confirmados de Racing a medida que juegue en 2027.
+    </div>
+    <p class="news-note">Fixture sujeto a cambios de fechas y horarios. <a href="https://www.lpf.org.ar/notas/primera/2026/12/22/se-conocio-el-fixture-2027/" target="_blank" rel="noopener">Consultar fixture oficial de la Liga Profesional ↗</a></p>
+  </section>
+
+  <section class="banner" id="pasión">
+    <h2 style="color:white">La pasión no se explica</h2>
+    <p>Se siente en cada partido, en cada canción y en cada abrazo académico.</p>
+    <strong>¡VAMOS RACING!</strong>
+  </section>
+</main>
+<footer>Racing Locura · Página de hinchas, no oficial ni afiliada a Racing Club.</footer>
+
+<script>
+function toggleMatch(card){
+  const panel = card.querySelector('.match-details');
+  const hint = card.querySelector('.match-hint');
+  const isOpen = !panel.hidden;
+  panel.hidden = isOpen;
+  card.setAttribute('aria-expanded', String(!isOpen));
+  hint.textContent = isOpen ? 'Tocá para ver estadísticas ▾' : 'Tocá para ocultar estadísticas ▴';
+}
+</script>
+\n</body>
+</html>
